@@ -589,6 +589,16 @@ dialog {
   font-weight: 650;
 }
 
+.hf-chip {
+  margin-left: 4px;
+  padding: 1px 7px;
+  border-radius: 999px;
+  background: rgba(217, 130, 43, 0.14);
+  color: var(--warn);
+  font-size: 11.5px;
+  font-weight: 650;
+}
+
 .card-actions {
   display: flex;
   align-items: center;

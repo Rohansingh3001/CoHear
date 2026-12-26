@@ -1,6 +1,8 @@
 {
   "name": "cohear",
   "version": "0.1.0",
+  "description": "Share Windows audio across multiple headphones and speakers simultaneously.",
+  "author": "Rohansingh3001",
   "private": true,
   "main": "desktop/main.cjs",
   "scripts": {
@@ -10,7 +12,45 @@
     "test": "node --test tests/*.test.mjs",
     "smoke": "npm run build && node desktop/launch.cjs --smoke",
     "package:preview": "npm run build && node tools/package.mjs",
+    "dist:win": "npm run build && electron-builder --win",
     "site": "vite site --host 127.0.0.1"
+  },
+  "build": {
+    "appId": "com.cohear.app",
+    "productName": "CoHear",
+    "directories": {
+      "output": "release"
+    },
+    "files": [
+      "dist/**/*",
+      "desktop/**/*",
+      "!desktop/launch.cjs"
+    ],
+    "asar": true,
+    "win": {
+      "target": [
+        {
+          "target": "nsis",
+          "arch": ["x64"]
+        },
+        {
+          "target": "portable",
+          "arch": ["x64"]
+        }
+      ],
+      "icon": "desktop/icon.ico"
+    },
+    "nsis": {
+      "artifactName": "CoHear-${version}-win-x64-setup.exe",
+      "oneClick": false,
+      "perMachine": false,
+      "allowToChangeInstallationDirectory": true,
+      "createDesktopShortcut": true,
+      "createStartMenuShortcut": true
+    },
+    "portable": {
+      "artifactName": "CoHear-${version}-win-x64-portable.exe"
+    }
   },
   "dependencies": {
     "lucide-react": "1.96.0",
@@ -23,6 +63,7 @@
     "@types/react": "19.3.4",
     "@types/react-dom": "19.3.0",
     "electron": "45.8.2",
+    "electron-builder": "^26.18.0",
     "tailwindcss": "4.3.5",
     "typescript": "7.1.2",
     "vite": "8.4.6"

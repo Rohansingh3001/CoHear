@@ -1,4 +1,4 @@
-const { app, BrowserWindow, session, ipcMain } = require("electron");
+const { app, BrowserWindow, session, ipcMain, Tray, Menu, nativeImage } = require("electron");
 const { DatabaseSync } = require("node:sqlite");
 const path = require("node:path");
 const { pathToFileURL } = require("node:url");
@@ -6,7 +6,7 @@ const liveTest = process.argv.includes("--live-test");
 const smoke = liveTest || process.argv.includes("--smoke");
 const probe = process.argv.includes("--probe");
 const url = pathToFileURL(path.join(__dirname, "../dist/index.html")).href;
-let win;
+let win, tray;
 app.whenReady().then(async () => {
   const location = probe
     ? ":memory:"
@@ -115,6 +115,34 @@ app.whenReady().then(async () => {
     app.getAppMetrics();
   }
   await win.loadURL(url);
+  if (!probe && !smoke) {
+    const trayIcon = nativeImage
+      .createFromPath(path.join(__dirname, "icon.png"))
+      .resize({ width: 16, height: 16 });
+    tray = new Tray(trayIcon);
+    tray.setToolTip("CoHear");
+    tray.setContextMenu(
+      Menu.buildFromTemplate([
+        {
+          label: "Open CoHear",
+          click: () => {
+            if (!win || win.isDestroyed()) return;
+            if (win.isMinimized()) win.restore();
+            win.show();
+            win.focus();
+          },
+        },
+        { type: "separator" },
+        { label: "Quit", click: () => app.quit() },
+      ]),
+    );
+    tray.on("click", () => {
+      if (!win || win.isDestroyed()) return;
+      if (win.isMinimized()) win.restore();
+      win.show();
+      win.focus();
+    });
+  }
   if (smoke)
     require(liveTest ? "../tests/live.cjs" : "../tests/smoke.cjs")(win, () => {
       db.close();

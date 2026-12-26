@@ -3,5 +3,6 @@ dist/
 probe.json
 *.log
 .preview/
+release/
 tools/*.tgz
 site/downloads/*.zip

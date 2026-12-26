@@ -1,4 +1,4 @@
-﻿const { app, BrowserWindow } = require("electron");
+const { app, BrowserWindow } = require("electron");
 const fs = require("node:fs"),
   path = require("node:path");
 const assert = require("node:assert/strict");
@@ -28,7 +28,7 @@ app
     assert.equal(links.length, 4);
     for (const url of links)
       if (/^https:\/\/github\.com\/Rohansingh3001\/CoHear\/releases\/download\//.test(url))
-        assert.ok(url.endsWith("CoHear-0.1.0-win-x64.zip") || url.endsWith("CoHear-0.1.0-win-x64.zip.sha256"));
+        assert.ok(url.endsWith("CoHear-0.1.0-win-x64-setup.exe") || url.endsWith("CoHear-0.1.0-win-x64-setup.exe.sha256"));
       else assert.ok(fs.statSync(path.join("site", url)).size > 10);
     for (const width of [1440, 1024, 851, 768, 741, 540, 390, 320]) {
       win.setContentSize(width, 980);

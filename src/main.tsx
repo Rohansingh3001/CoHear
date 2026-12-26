@@ -46,6 +46,7 @@ function Device({ d, selected = false }: { d: Output; selected?: boolean }) {
   const online = app.present(d);
   const Icon = /head|buds|ear/i.test(d.name) ? Headphones : Speaker;
   const isBluetooth = /bluetooth/i.test(d.name);
+  const isHandsFree = /hands.free|ag audio/i.test(d.name);
   const status = online
     ? (app.statuses.get(d.id) ??
       (selected ? (app.system ? "Sharing off" : "Stopped") : "Available"))
@@ -90,6 +91,14 @@ function Device({ d, selected = false }: { d: Output; selected?: boolean }) {
             </span>
             {selected && d.delay > 0 && (
               <span className="delay-chip">+{d.delay} ms</span>
+            )}
+            {isHandsFree && (
+              <span
+                className="hf-chip"
+                title="Bluetooth Hands-Free uses lower-quality mono audio. Prefer the stereo Headphones output if listed."
+              >
+                Hands-Free · low quality
+              </span>
             )}
           </small>
         </div>
