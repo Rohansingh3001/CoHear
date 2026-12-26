@@ -1,0 +1,72 @@
+﻿<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 560" fill="#141410">
+<defs>
+ <pattern id="dots" width="7" height="7" patternUnits="userSpaceOnUse" patternTransform="rotate(28)"><circle cx="3.5" cy="3.5" r="1.55"/></pattern>
+ <pattern id="hatch" width="5" height="5" patternUnits="userSpaceOnUse" patternTransform="rotate(34)"><path d="M1 0v5" stroke="#141410" stroke-width="2"/></pattern>
+ <path id="star" d="M0 -34 Q4 -5 27 0 Q5 4 0 34 Q-4 5 -27 0 Q-5 -4 0 -34Z"/>
+ <path id="note" d="M-4 0v-57l65 -10v61c0 16 -31 23 -34 9 -2 -11 13 -18 24 -17v-32l-45 7v47c0 16 -30 22 -34 10 -4 -10 10 -20 24 -18Z"/>
+ <path id="wave" d="M-29 -5v15M-15 -19v38M0 -34v68M15 -15v34M29 -6v14" fill="none" stroke="#141410" stroke-width="8" stroke-linecap="round"/>
+</defs>
+<circle cx="334" cy="291" r="224" fill="url(#dots)"/>
+<circle cx="319" cy="275" r="222" fill="#ffda24" stroke="#141410" stroke-width="4"/>
+<g stroke="#141410" stroke-linecap="round" stroke-linejoin="round">
+<path d="M94 316Q121 446 257 490" fill="none" stroke-width="3"/>
+<g transform="rotate(16 320 275)" stroke-width="6">
+<!-- Inner arch, outer shell, padded underside -->
+<path d="M120 345C83 165 149 37 317 37C479 37 555 168 511 347L457 333C489 179 415 112 322 112C221 112 160 204 179 324Z"/>
+<path d="M125 320C85 131 194 46 311 43C434 38 540 122 515 293L477 289C492 156 425 86 305 91C187 96 136 195 163 313Z" fill="#ffda24"/>
+<path d="M123 277C115 167 177 68 298 58C228 68 142 125 138 268Z" fill="#fffbe8" stroke="none"/>
+<path d="M340 48Q534 96 489 301L517 284Q548 74 340 48Z" fill="url(#dots)" stroke="none"/>
+<path d="M163 258C160 50 470 37 478 252C466 236 462 228 449 220C415 98 225 100 186 238Z"/>
+<path d="M199 175C245 88 377 85 432 162" stroke="#56564f" fill="none" stroke-width="5"/>
+<path d="M109 246l52 -9 10 58 -53 10Z" fill="#2b2b28"/>
+<path d="M120 262l32 -6M125 273l30 -6" stroke="#fbf9ed" stroke-width="3"/>
+<path d="M471 214l55 10 -6 67 -58 -6Z" fill="#22221f"/>
+<path d="M484 233l28 5M482 244l27 5" stroke="#f8f7ee" stroke-width="3"/>
+<!-- Far ear cup -->
+<g transform="translate(185 364) rotate(-20)">
+<rect x="-82" y="-96" width="119" height="185" rx="55" fill="#ffda24"/>
+<ellipse cx="-28" cy="0" rx="72" ry="105" fill="#ffda24"/>
+<ellipse cy="0" rx="69" ry="110" fill="#30302d"/>
+<ellipse cx="17" cy="1" rx="66" ry="108" fill="#20201e"/>
+<ellipse cx="24" cy="1" rx="43" ry="79" fill="#090909"/>
+<path d="M29 -73C-15 -44 -10 58 35 68C-11 99 -51 -37 9 -72Z" fill="url(#dots)" stroke="#373735" stroke-width="4"/>
+<path d="M-35 -51Q-20 -96 11 -96M-39 -36l-2 12" fill="none" stroke="#fffcef" stroke-width="4"/>
+<path d="M-79 -61Q-93 -22 -78 48" fill="none" stroke="#fffce4" stroke-width="5"/>
+<path d="M-36 71l15 -14M-21 90l16 -13M1 100l7 -14M32 103l-2 -17M-48 35l14 -4" stroke-width="3"/>
+</g>
+<!-- Foreground cup -->
+<g transform="translate(454 364) rotate(12)">
+<rect x="-123" y="-122" width="182" height="244" rx="87" fill="#20201e"/>
+<path d="M-52 -113C-147 -82 -130 126 -31 121L22 120V-115Z" fill="#31312e"/>
+<path d="M-101 -55Q-95 -87 -68 -99M-104 -43l-2 8" fill="none" stroke="#fffdf0" stroke-width="4"/>
+<path d="M-92 -88l13 11M-112 -45l12 4M-119 12l17 1M-115 52l16 -5M-92 91l12 -10M-66 110l9 -12" stroke-width="4"/>
+<ellipse cx="-16" rx="84" ry="121" fill="#131311"/>
+<ellipse cx="5" rx="83" ry="115" fill="#ffda24"/>
+<ellipse cx="17" rx="83" ry="111" fill="url(#hatch)"/>
+<ellipse cx="27" rx="83" ry="107" fill="#ffda24"/>
+<ellipse cx="36" cy="1" rx="59" ry="83" fill="#ffdf36" stroke-width="3"/>
+<path d="M-32 33C-44 -8 -27 -70 10 -82M-25 50l4 7" fill="none" stroke="#fffdeb" stroke-width="7"/>
+<path d="M10 92Q94 105 103 -21Q112 23 83 67Q51 112 10 92Z" fill="url(#dots)" stroke="none"/>
+<use href="#wave" transform="translate(37 0)" stroke="none"/>
+<path d="M-26 99l15 9" stroke-width="9"/>
+</g>
+<path d="M465 194l63 10 -12 83q-3 22 -32 23q-31 -2 -30 -26Z" fill="#141410"/>
+<path d="M477 207l38 6 -10 68q-5 21 -25 14q-14 -4 -12 -17Z" fill="#ffda24" stroke-width="4"/>
+<circle cx="487" cy="277" r="8" fill="#fff9e9" stroke-width="4"/>
+<path d="M479 246l4 -28" stroke="#fffbe8" stroke-width="4"/>
+</g>
+<!-- Floating marks -->
+<use href="#star" transform="translate(116 90) scale(1.1)" stroke-width="3"/>
+<use href="#star" transform="translate(145 48) scale(.47)"/>
+<use href="#star" transform="translate(296 221) scale(.74)" fill="#fff9ea" stroke-width="4"/>
+<use href="#star" transform="translate(573 373) scale(.8)" stroke-width="3"/>
+<use href="#star" transform="translate(552 398) scale(.43)"/>
+<use href="#note" transform="translate(543 108) rotate(12) scale(.87)" stroke-width="2"/>
+<use href="#note" transform="translate(95 478) rotate(-14) scale(.62)" stroke-width="3"/>
+<path d="M24 228l38 14M41 183l37 34M91 170l8 29M552 267l26 -24M561 287l44 -9M560 305l29 9" fill="none" stroke-width="7"/>
+<g transform="translate(524 477) rotate(12)" stroke-width="5">
+<circle cx="6" cy="6" r="52"/>
+<circle r="52" fill="#bba5ff"/>
+<path d="M-19 -18L17 14L0 31V-31L17 -15L-19 19" fill="none" stroke-width="6"/>
+</g>
+</g></svg>

@@ -1,0 +1,744 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>CoHear — Share Windows audio across devices</title>
+    <meta
+      name="description"
+      content="Listen together from one Windows laptop. Share sound with extra speakers and headphones, adjust each volume and save your setup. Download the CoHear preview."
+    />
+    <link rel="icon" href="assets/mark.svg" />
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body id="top">
+    <svg
+      style="display: none"
+      aria-hidden="true"
+      xmlns="http://www.w3.org/2000/svg"
+    >
+      <symbol
+        xmlns="http://www.w3.org/2000/svg"
+        viewBox="0 0 24 24"
+        fill="none"
+        stroke="currentColor"
+        stroke-width="2.3"
+        stroke-linecap="round"
+        stroke-linejoin="round"
+        class="lucide lucide-download"
+        aria-hidden="true"
+        id="Download"
+      >
+        <path d="M12 15V3"></path>
+        <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
+        <path d="m7 10 5 5 5-5"></path>
+      </symbol>
+      <symbol
+        xmlns="http://www.w3.org/2000/svg"
+        viewBox="0 0 24 24"
+        fill="none"
+        stroke="currentColor"
+        stroke-width="2.3"
+        stroke-linecap="round"
+        stroke-linejoin="round"
+        class="lucide lucide-arrow-down-right"
+        aria-hidden="true"
+        id="ArrowDownRight"
+      >
+        <path d="m7 7 10 10"></path>
+        <path d="M17 7v10H7"></path>
+      </symbol>
+      <symbol
+        xmlns="http://www.w3.org/2000/svg"
+        viewBox="0 0 24 24"
+        fill="none"
+        stroke="currentColor"
+        stroke-width="2.3"
+        stroke-linecap="round"
+        stroke-linejoin="round"
+        class="lucide lucide-headphones"
+        aria-hidden="true"
+        id="Headphones"
+      >
+        <path
+          d="M3 14h3a2 2 0 0 1 2 2v3a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-7a9 9 0 0 1 18 0v7a2 2 0 0 1-2 2h-1a2 2 0 0 1-2-2v-3a2 2 0 0 1 2-2h3"
+        ></path>
+      </symbol>
+      <symbol
+        xmlns="http://www.w3.org/2000/svg"
+        viewBox="0 0 24 24"
+        fill="none"
+        stroke="currentColor"
+        stroke-width="2.3"
+        stroke-linecap="round"
+        stroke-linejoin="round"
+        class="lucide lucide-sliders-horizontal"
+        aria-hidden="true"
+        id="SlidersHorizontal"
+      >
+        <path d="M10 5H3"></path>
+        <path d="M12 19H3"></path>
+        <path d="M14 3v4"></path>
+        <path d="M16 17v4"></path>
+        <path d="M21 12h-9"></path>
+        <path d="M21 19h-5"></path>
+        <path d="M21 5h-7"></path>
+        <path d="M8 10v4"></path>
+        <path d="M8 12H3"></path>
+      </symbol>
+      <symbol
+        xmlns="http://www.w3.org/2000/svg"
+        viewBox="0 0 24 24"
+        fill="none"
+        stroke="currentColor"
+        stroke-width="2.3"
+        stroke-linecap="round"
+        stroke-linejoin="round"
+        class="lucide lucide-timer"
+        aria-hidden="true"
+        id="Timer"
+      >
+        <line x1="10" x2="14" y1="2" y2="2"></line>
+        <line x1="12" x2="15" y1="14" y2="11"></line>
+        <circle cx="12" cy="14" r="8"></circle>
+      </symbol>
+      <symbol
+        xmlns="http://www.w3.org/2000/svg"
+        viewBox="0 0 24 24"
+        fill="none"
+        stroke="currentColor"
+        stroke-width="2.3"
+        stroke-linecap="round"
+        stroke-linejoin="round"
+        class="lucide lucide-layers lucide-layers-3"
+        aria-hidden="true"
+        id="Layers"
+      >
+        <path
+          d="M12.83 2.18a2 2 0 0 0-1.66 0L2.6 6.08a1 1 0 0 0 0 1.83l8.58 3.91a2 2 0 0 0 1.66 0l8.58-3.9a1 1 0 0 0 0-1.83z"
+        ></path>
+        <path
+          d="M2 12a1 1 0 0 0 .58.91l8.6 3.91a2 2 0 0 0 1.65 0l8.58-3.9A1 1 0 0 0 22 12"
+        ></path>
+        <path
+          d="M2 17a1 1 0 0 0 .58.91l8.6 3.91a2 2 0 0 0 1.65 0l8.58-3.9A1 1 0 0 0 22 17"
+        ></path>
+      </symbol>
+      <symbol
+        xmlns="http://www.w3.org/2000/svg"
+        viewBox="0 0 24 24"
+        fill="none"
+        stroke="currentColor"
+        stroke-width="2.3"
+        stroke-linecap="round"
+        stroke-linejoin="round"
+        class="lucide lucide-radio"
+        aria-hidden="true"
+        id="Radio"
+      >
+        <path d="M16.247 7.761a6 6 0 0 1 0 8.478"></path>
+        <path d="M19.075 4.933a10 10 0 0 1 0 14.134"></path>
+        <path d="M4.925 19.067a10 10 0 0 1 0-14.134"></path>
+        <path d="M7.753 16.239a6 6 0 0 1 0-8.478"></path>
+        <circle cx="12" cy="12" r="2"></circle>
+      </symbol>
+      <symbol
+        xmlns="http://www.w3.org/2000/svg"
+        viewBox="0 0 24 24"
+        fill="none"
+        stroke="currentColor"
+        stroke-width="2.3"
+        stroke-linecap="round"
+        stroke-linejoin="round"
+        class="lucide lucide-folder-open"
+        aria-hidden="true"
+        id="FolderOpen"
+      >
+        <path
+          d="m6 14 1.5-2.9A2 2 0 0 1 9.24 10H20a2 2 0 0 1 1.94 2.5l-1.54 6a2 2 0 0 1-1.95 1.5H4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h3.9a2 2 0 0 1 1.69.9l.81 1.2a2 2 0 0 0 1.67.9H18a2 2 0 0 1 2 2v2"
+        ></path>
+      </symbol>
+      <symbol
+        xmlns="http://www.w3.org/2000/svg"
+        viewBox="0 0 24 24"
+        fill="none"
+        stroke="currentColor"
+        stroke-width="2.3"
+        stroke-linecap="round"
+        stroke-linejoin="round"
+        class="lucide lucide-plus"
+        aria-hidden="true"
+        id="Plus"
+      >
+        <path d="M5 12h14"></path>
+        <path d="M12 5v14"></path>
+      </symbol>
+      <symbol
+        xmlns="http://www.w3.org/2000/svg"
+        viewBox="0 0 24 24"
+        fill="none"
+        stroke="currentColor"
+        stroke-width="2.3"
+        stroke-linecap="round"
+        stroke-linejoin="round"
+        class="lucide lucide-menu"
+        aria-hidden="true"
+        id="Menu"
+      >
+        <path d="M4 5h16"></path>
+        <path d="M4 12h16"></path>
+        <path d="M4 19h16"></path>
+      </symbol>
+      <symbol
+        xmlns="http://www.w3.org/2000/svg"
+        viewBox="0 0 24 24"
+        fill="none"
+        stroke="currentColor"
+        stroke-width="2.3"
+        stroke-linecap="round"
+        stroke-linejoin="round"
+        class="lucide lucide-x"
+        aria-hidden="true"
+        id="X"
+      >
+        <path d="M18 6 6 18"></path>
+        <path d="m6 6 12 12"></path>
+      </symbol>
+      <symbol
+        xmlns="http://www.w3.org/2000/svg"
+        viewBox="0 0 24 24"
+        fill="none"
+        stroke="currentColor"
+        stroke-width="2.3"
+        stroke-linecap="round"
+        stroke-linejoin="round"
+        class="lucide lucide-arrow-up"
+        aria-hidden="true"
+        id="ArrowUp"
+      >
+        <path d="m5 12 7-7 7 7"></path>
+        <path d="M12 19V5"></path>
+      </symbol>
+      <symbol
+        xmlns="http://www.w3.org/2000/svg"
+        viewBox="0 0 24 24"
+        fill="none"
+        stroke="currentColor"
+        stroke-width="2.3"
+        stroke-linecap="round"
+        stroke-linejoin="round"
+        class="lucide lucide-volume-2"
+        aria-hidden="true"
+        id="Volume2"
+      >
+        <path
+          d="M11 4.702a.705.705 0 0 0-1.203-.498L6.413 7.587A1.4 1.4 0 0 1 5.416 8H3a1 1 0 0 0-1 1v6a1 1 0 0 0 1 1h2.416a1.4 1.4 0 0 1 .997.413l3.383 3.384A.705.705 0 0 0 11 19.298z"
+        ></path>
+        <path d="M16 9a5 5 0 0 1 0 6"></path>
+        <path d="M19.364 18.364a9 9 0 0 0 0-12.728"></path>
+      </symbol>
+      <symbol
+        xmlns="http://www.w3.org/2000/svg"
+        viewBox="0 0 24 24"
+        fill="none"
+        stroke="currentColor"
+        stroke-width="2.3"
+        stroke-linecap="round"
+        stroke-linejoin="round"
+        class="lucide lucide-bluetooth"
+        aria-hidden="true"
+        id="Bluetooth"
+      >
+        <path d="m7 7 10 10-5 5V2l5 5L7 17"></path>
+      </symbol>
+      <symbol
+        xmlns="http://www.w3.org/2000/svg"
+        viewBox="0 0 24 24"
+        fill="none"
+        stroke="currentColor"
+        stroke-width="2.3"
+        stroke-linecap="round"
+        stroke-linejoin="round"
+        class="lucide lucide-monitor-speaker"
+        aria-hidden="true"
+        id="MonitorSpeaker"
+      >
+        <path d="M5.5 20H8"></path>
+        <path d="M17 9h.01"></path>
+        <rect width="10" height="16" x="12" y="4" rx="2"></rect>
+        <path d="M8 6H4a2 2 0 0 0-2 2v6a2 2 0 0 0 2 2h4"></path>
+        <circle cx="17" cy="15" r="1"></circle>
+      </symbol>
+      <symbol
+        xmlns="http://www.w3.org/2000/svg"
+        viewBox="0 0 24 24"
+        fill="none"
+        stroke="currentColor"
+        stroke-width="2.3"
+        stroke-linecap="round"
+        stroke-linejoin="round"
+        class="lucide lucide-audio-lines"
+        aria-hidden="true"
+        id="AudioLines"
+      >
+        <path d="M2 10v3"></path>
+        <path d="M6 6v11"></path>
+        <path d="M10 3v18"></path>
+        <path d="M14 8v7"></path>
+        <path d="M18 5v13"></path>
+        <path d="M22 10v3"></path>
+      </symbol>
+      <symbol
+        xmlns="http://www.w3.org/2000/svg"
+        viewBox="0 0 24 24"
+        fill="none"
+        stroke="currentColor"
+        stroke-width="2.3"
+        stroke-linecap="round"
+        stroke-linejoin="round"
+        class="lucide lucide-arrow-down"
+        aria-hidden="true"
+        id="ArrowDown"
+      >
+        <path d="M12 5v14"></path>
+        <path d="m19 12-7 7-7-7"></path>
+      </symbol>
+      <symbol
+        xmlns="http://www.w3.org/2000/svg"
+        viewBox="0 0 24 24"
+        fill="none"
+        stroke="currentColor"
+        stroke-width="2.3"
+        stroke-linecap="round"
+        stroke-linejoin="round"
+        class="lucide lucide-check"
+        aria-hidden="true"
+        id="Check"
+      >
+        <path d="M20 6 9 17l-5-5"></path>
+      </symbol>
+    </svg>
+
+    <header>
+      <div class="wrap nav">
+        <a class="brand" href="#top" aria-label="CoHear home"
+          ><img
+            src="assets/mark.svg"
+            alt=""
+            width="44"
+            height="44"
+          />CoHear</a
+        >
+        <nav id="links" aria-label="Main">
+          <a href="#features">Features</a><a href="#setup">How it works</a
+          ><a href="#faq">FAQ</a>
+        </nav>
+        <a
+          class="btn small"
+          href="downloads/CoHear-0.1.0-win-x64.zip"
+          download
+          >Download
+          <svg class="icon" aria-hidden="true"><use href="#Download" /></svg></a
+        ><button
+          id="toggle"
+          aria-controls="links"
+          aria-label="Toggle menu"
+          aria-expanded="false"
+        >
+          <svg class="icon" aria-hidden="true"><use href="#Menu" /></svg
+          ><svg class="icon" aria-hidden="true"><use href="#X" /></svg>
+        </button>
+      </div>
+    </header>
+    <main>
+      <section class="wrap hero">
+        <div class="intro">
+          <span class="badge"><i></i>Windows preview <b>v0.1.0</b></span>
+          <h1>
+            One laptop.<br /><span
+              >Many ears.<svg
+                aria-hidden="true"
+                viewBox="0 0 490 36"
+                preserveAspectRatio="none"
+              >
+                <path
+                  fill="#ffda24"
+                  d="M4 17Q187 -6 481 6L471 11L490 18Q242 9 0 34L11 25Z"
+                />
+                <path
+                  fill="#ffda24"
+                  d="M66 28Q266 1 467 23Q273 15 60 35Z"
+                /></svg
+            ></span>
+          </h1>
+          <p>
+            Share sound from one Windows PC across multiple headphones and
+            speakers. Watch movies, play music or join calls together.
+          </p>
+          <a
+            class="btn primary"
+            href="downloads/CoHear-0.1.0-win-x64.zip"
+            download
+            ><svg viewBox="0 0 24 24" aria-hidden="true" fill="currentColor">
+              <path
+                d="M1 2.9 10.2 1.7v9.6H1zm10.6-1.4L23 0v11.3H11.6zM1 12.7h9.2v9.6L1 21.1zm10.6 0H23V24l-11.4-1.5z"
+              /></svg
+            >Download for Windows
+            <svg class="icon" aria-hidden="true"><use href="#Download" /></svg
+          ></a>
+          <div class="meta">
+            Windows 10 / 11 <span>•</span> x64 <span>•</span> ZIP · 159 MB
+          </div>
+        </div>
+        <div class="art">
+          <img
+            width="640"
+            height="560"
+            src="assets/headphones.svg"
+            alt="Illustration of yellow and black Bluetooth headphones surrounded by musical notes"
+          />
+        </div>
+      </section>
+      <div class="band">
+        <div>
+          <svg class="spark" viewBox="0 0 40 40" aria-hidden="true">
+            <path
+              d="M20 0v40M0 20h40M6 6l28 28M6 34 34 6"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="6"
+            /></svg
+          ><span>Movie nights</span
+          ><svg class="spark" viewBox="0 0 40 40" aria-hidden="true">
+            <path
+              d="M20 0v40M0 20h40M6 6l28 28M6 34 34 6"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="6"
+            /></svg
+          ><span>Shared playlists</span
+          ><svg class="spark" viewBox="0 0 40 40" aria-hidden="true">
+            <path
+              d="M20 0v40M0 20h40M6 6l28 28M6 34 34 6"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="6"
+            /></svg
+          ><span>Video calls</span
+          ><svg class="spark" viewBox="0 0 40 40" aria-hidden="true">
+            <path
+              d="M20 0v40M0 20h40M6 6l28 28M6 34 34 6"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="6"
+            /></svg
+          ><span>Gaming sessions</span
+          ><svg class="spark" viewBox="0 0 40 40" aria-hidden="true">
+            <path
+              d="M20 0v40M0 20h40M6 6l28 28M6 34 34 6"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="6"
+            /></svg
+          ><span>Study groups</span
+          ><svg class="spark" viewBox="0 0 40 40" aria-hidden="true">
+            <path
+              d="M20 0v40M0 20h40M6 6l28 28M6 34 34 6"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="6"
+            />
+          </svg>
+        </div>
+      </div>
+      <section id="features" class="wrap block">
+        <div class="kicker">
+          <svg class="spark" viewBox="0 0 40 40" aria-hidden="true">
+            <path
+              d="M20 0v40M0 20h40M6 6l28 28M6 34 34 6"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="6"
+            />
+          </svg>
+          Features
+        </div>
+        <h2>One mix. Your controls.</h2>
+        <div class="cards">
+          <article>
+            <div class="tile">
+              <svg class="icon" aria-hidden="true"><use href="#Radio" /></svg>
+            </div>
+            <h3>Share Windows audio</h3>
+            <p>
+              Keep watching in VLC or YouTube. CoHear copies the sound
+              playing on your Windows default output to the devices you add.
+            </p>
+          </article>
+          <article>
+            <div class="tile">
+              <svg class="icon" aria-hidden="true">
+                <use href="#Headphones" />
+              </svg>
+            </div>
+            <h3>Mix your devices</h3>
+            <p>
+              Connect a Bluetooth headset, wired headphones or laptop speakers.
+              See which outputs Windows makes available and refresh the list
+              anytime.
+            </p>
+          </article>
+          <article>
+            <div class="tile">
+              <svg class="icon" aria-hidden="true">
+                <use href="#SlidersHorizontal" />
+              </svg>
+            </div>
+            <h3>Set individual volumes</h3>
+            <p>
+              Change the volume or mute each extra output without changing the
+              main Windows volume. Switch the dashboard between light and dark.
+            </p>
+          </article>
+          <article>
+            <div class="tile">
+              <svg class="icon" aria-hidden="true"><use href="#Timer" /></svg>
+            </div>
+            <h3>Adjust the timing</h3>
+            <p>
+              If one extra speaker sounds early, delay it by up to 500 ms. Check
+              the timing estimates in Settings while you listen.
+            </p>
+          </article>
+          <article>
+            <div class="tile">
+              <svg class="icon" aria-hidden="true"><use href="#Layers" /></svg>
+            </div>
+            <h3>Save your setups</h3>
+            <p>
+              Save the devices, volume, mute and delay settings for movie night
+              or your desk. Load a profile to bring them back.
+            </p>
+          </article>
+          <article>
+            <div class="tile">
+              <svg class="icon" aria-hidden="true">
+                <use href="#AudioLines" />
+              </svg>
+            </div>
+            <h3>Check each output</h3>
+            <p>
+              Play three test pulses and see which streams have a signal. Retry
+              a quiet output on its own or enable automatic recovery.
+            </p>
+          </article>
+        </div>
+      </section>
+      <section id="setup">
+        <div class="wrap block">
+          <div class="kicker">
+            <svg class="spark" viewBox="0 0 40 40" aria-hidden="true">
+              <path
+                d="M20 0v40M0 20h40M6 6l28 28M6 34 34 6"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="6"
+              />
+            </svg>
+            How it works
+          </div>
+          <h2>Start listening together.</h2>
+          <div class="steps">
+            <article>
+              <strong>01</strong>
+              <h3>Connect your devices</h3>
+              <p>
+                Pair your headphones or plug in speakers. Set one as the Windows
+                default and use that same output in your player.
+              </p>
+            </article>
+            <article>
+              <strong>02</strong>
+              <h3>Add an output</h3>
+              <p>
+                Open CoHear. Find your second headset or speaker under
+                Available devices and choose Add output.
+              </p>
+            </article>
+            <article>
+              <strong>03</strong>
+              <h3>Start sharing</h3>
+              <p>
+                Click Start sharing, then Check sound. Listen for three pulses
+                on both devices and adjust the extra output’s volume.
+              </p>
+            </article>
+          </div>
+        </div>
+      </section>
+      <section id="faq" class="wrap block faq">
+        <div>
+          <div class="kicker">
+            <svg class="spark" viewBox="0 0 40 40" aria-hidden="true">
+              <path
+                d="M20 0v40M0 20h40M6 6l28 28M6 34 34 6"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="6"
+              />
+            </svg>
+            FAQ
+          </div>
+          <h2>Good to know.</h2>
+        </div>
+        <div>
+          <details>
+            <summary>
+              Can I use two Bluetooth headsets?<svg
+                class="icon"
+                aria-hidden="true"
+              >
+                <use href="#Plus" />
+              </svg>
+            </summary>
+            <p>
+              Yes, as long as Windows exposes both as separate audio outputs.
+              CoHear has been tested and confirmed working with two Bluetooth
+              headsets at the same time, as well as a Bluetooth headset
+              alongside laptop speakers. Latency and stability depend on your
+              Bluetooth adapter, drivers, and devices.
+            </p>
+          </details>
+          <details>
+            <summary>
+              What gets shared during a meeting?<svg
+                class="icon"
+                aria-hidden="true"
+              >
+                <use href="#Plus" />
+              </svg>
+            </summary>
+            <p>
+              Everything playing through your default output, including voices
+              and notifications. Choose Default as the speaker in your meeting
+              app, get permission before sharing and wear headphones to reduce
+              echo. CoHear doesn’t use your microphone.
+            </p>
+          </details>
+          <details>
+            <summary>
+              Why does Windows show a screen capture indicator?<svg
+                class="icon"
+                aria-hidden="true"
+              >
+                <use href="#Plus" />
+              </svg>
+            </summary>
+            <p>
+              Electron opens a screen track to access Windows audio. CoHear
+              immediately stops and discards the video track. Audio is processed
+              in memory on your PC without recording or uploading it.
+            </p>
+          </details>
+          <details>
+            <summary>
+              Can I play a local file instead?<svg
+                class="icon"
+                aria-hidden="true"
+              >
+                <use href="#Plus" />
+              </svg>
+            </summary>
+            <p>
+              Choose Local file to loop a short audio clip up to 64 MiB. This
+              stops Windows sharing. Use Share Windows audio to switch back.
+            </p>
+          </details>
+          <details>
+            <summary>
+              What if I hear a delay or silence?<svg
+                class="icon"
+                aria-hidden="true"
+              >
+                <use href="#Plus" />
+              </svg>
+            </summary>
+            <p>
+              Bluetooth can introduce lag. Delay an earlier extra output to
+              bring the sounds closer. For silence, check that the player uses
+              the Windows default, then use Check sound and Retry. A signal
+              indicator measures audio inside the app. Protected content may
+              stay silent.
+            </p>
+          </details>
+          <details>
+            <summary>
+              How do I run the test build?<svg class="icon" aria-hidden="true">
+                <use href="#Plus" />
+              </svg>
+            </summary>
+            <p>
+              On a Windows 10 or 11 x64 PC, extract the entire ZIP and open
+              CoHear.exe inside the CoHear folder. Keep the other files
+              beside it. The preview is unsigned, so Windows may show a warning.
+              Only run files you trust.
+            </p>
+          </details>
+        </div>
+      </section>
+      <section class="last">
+        <div class="wrap">
+          <div>
+            <h2>Try CoHear.</h2>
+            <p>Unsigned Windows preview · v0.1.0 · x64</p>
+          </div>
+          <div>
+            <a
+              class="btn primary"
+              href="downloads/CoHear-0.1.0-win-x64.zip"
+              download
+              ><svg viewBox="0 0 24 24" aria-hidden="true" fill="currentColor">
+                <path
+                  d="M1 2.9 10.2 1.7v9.6H1zm10.6-1.4L23 0v11.3H11.6zM1 12.7h9.2v9.6L1 21.1zm10.6 0H23V24l-11.4-1.5z"
+                /></svg
+              >Download for Windows
+              <svg class="icon" aria-hidden="true">
+                <use href="#Download" /></svg></a
+            ><a
+              class="hash"
+              href="downloads/CoHear-0.1.0-win-x64.zip.sha256"
+              download
+              >Download SHA-256 checksum</a
+            >
+          </div>
+        </div>
+      </section>
+    </main>
+    <footer class="wrap">
+      <a class="brand" href="#top" aria-label="CoHear home"
+        ><img src="assets/mark.svg" alt="" width="44" height="44" />CoHear</a
+      ><a href="#top"
+        >Back to top
+        <svg class="icon" aria-hidden="true"><use href="#ArrowUp" /></svg
+      ></a>
+    </footer>
+    <script>
+      const button = document.querySelector("#toggle"),
+        links = document.querySelector("#links");
+      function menu(open) {
+        button.setAttribute("aria-expanded", String(open));
+        links.classList.toggle("open", open);
+      }
+      button.onclick = () => menu(!links.classList.contains("open"));
+      document.addEventListener("click", (event) => {
+        if (!button.contains(event.target)) menu(false);
+      });
+      document.addEventListener("keydown", (event) => {
+        if (event.key === "Escape" && links.classList.contains("open")) {
+          menu(false);
+          button.focus();
+        }
+      });
+    </script>
+  </body>
+</html>
