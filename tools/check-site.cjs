@@ -27,7 +27,9 @@ app
     );
     assert.equal(links.length, 4);
     for (const url of links)
-      assert.ok(fs.statSync(path.join("site", url)).size > 10);
+      if (/^https:\/\/github\.com\/Rohansingh3001\/CoHear\/releases\/download\//.test(url))
+        assert.ok(url.endsWith("CoHear-0.1.0-win-x64.zip") || url.endsWith("CoHear-0.1.0-win-x64.zip.sha256"));
+      else assert.ok(fs.statSync(path.join("site", url)).size > 10);
     for (const width of [1440, 1024, 851, 768, 741, 540, 390, 320]) {
       win.setContentSize(width, 980);
       await new Promise((r) => setTimeout(r, 500));
