@@ -1,0 +1,26 @@
+{
+  "$schema": "https://openapi.vercel.sh/vercel.json",
+  "framework": null,
+  "installCommand": "echo skip",
+  "buildCommand": null,
+  "outputDirectory": "site",
+  "cleanUrls": true,
+  "trailingSlash": false,
+  "redirects": [
+    {
+      "source": "/download",
+      "destination": "/#download",
+      "permanent": false
+    },
+    {
+      "source": "/download/windows",
+      "destination": "https://github.com/Rohansingh3001/CoHear/releases/download/v0.1.0/CoHear-0.1.0-win-x64-setup.exe",
+      "permanent": false
+    },
+    {
+      "source": "/releases",
+      "destination": "https://github.com/Rohansingh3001/CoHear/releases",
+      "permanent": false
+    }
+  ]
+}
