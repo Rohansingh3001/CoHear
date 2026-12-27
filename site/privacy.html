@@ -1,0 +1,98 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>Privacy Policy — CoHear</title>
+    <meta
+      name="description"
+      content="CoHear privacy policy: local audio routing with zero audio recording, zero telemetry, and local-only settings storage."
+    />
+    <link rel="icon" href="assets/mark.svg" />
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+    <header>
+      <div class="wrap nav">
+        <a class="brand" href="index.html" aria-label="CoHear home"
+          ><img src="assets/mark.svg" alt="" width="44" height="44" />CoHear</a
+        >
+        <nav aria-label="Main">
+          <a href="index.html#features">Features</a
+          ><a href="index.html#setup">How it works</a
+          ><a href="index.html#faq">FAQ</a>
+        </nav>
+        <a
+          class="btn small"
+          href="https://github.com/Rohansingh3001/CoHear/releases/download/v0.1.0/CoHear-0.1.0-win-x64-setup.exe"
+          >Download</a
+        >
+      </div>
+    </header>
+    <main class="wrap block">
+      <div class="kicker">Privacy Policy</div>
+      <h1 style="white-space: normal; font-size: clamp(34px, 5vw, 64px)">
+        Your audio stays on your PC.
+      </h1>
+      <div class="cards" style="grid-template-columns: 1fr; margin-top: 32px">
+        <article>
+          <h3>No recording or audio uploads</h3>
+          <p>
+            CoHear processes Windows loopback audio and local audio files
+            strictly in memory on your device. No audio, screen frames, or
+            microphone input are ever recorded, saved to disk, or uploaded.
+            Screen video tracks requested by Windows loopback capture are
+            stopped and discarded immediately.
+          </p>
+        </article>
+        <article>
+          <h3>Local settings only</h3>
+          <p>
+            CoHear stores only your selected audio output names/IDs, volume,
+            mute, delay settings, theme preference, and saved device profiles in
+            a local SQLite database under your Windows user profile.
+          </p>
+        </article>
+        <article>
+          <h3>Network requests</h3>
+          <p>
+            CoHear does not send analytics, telemetry, or crash reports. The only
+            outbound request made by the desktop app is an optional check
+            against the public GitHub Releases API
+            (<code>api.github.com/repos/Rohansingh3001/CoHear/releases/latest</code>)
+            to see if a newer version is available.
+          </p>
+        </article>
+        <article>
+          <h3>Open source &amp; code signing</h3>
+          <p>
+            CoHear is open-source software licensed under the MIT License at
+            <a
+              href="https://github.com/Rohansingh3001/CoHear"
+              style="text-decoration: underline"
+              >github.com/Rohansingh3001/CoHear</a
+            >. Free code signing on Windows is provided by
+            <a
+              href="https://signpath.io/"
+              style="text-decoration: underline"
+              >SignPath.io</a
+            >, certificate by
+            <a
+              href="https://signpath.org/"
+              style="text-decoration: underline"
+              >SignPath Foundation</a
+            >.
+          </p>
+        </article>
+      </div>
+    </main>
+    <footer class="wrap">
+      <a class="brand" href="index.html" aria-label="CoHear home"
+        ><img src="assets/mark.svg" alt="" width="44" height="44" />CoHear</a
+      >
+      <div class="footer-links">
+        <a href="index.html">Back to home</a>
+      </div>
+    </footer>
+  </body>
+</html>

@@ -384,6 +384,15 @@ details p {
 .last p {
   margin-top: 15px;
 }
+.signing-note {
+  font-size: 14px;
+  color: #cbc7bc;
+  max-width: 44ch;
+}
+.signing-note a {
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
 .last .btn {
   color: var(--ink);
   box-shadow: 4px 4px var(--paper);
@@ -399,9 +408,19 @@ details p {
 footer {
   padding-block: 36px;
 }
-footer a:last-child {
+.footer-links {
+  display: flex;
+  align-items: center;
+  gap: 24px;
+}
+.footer-links a {
   font-weight: 800;
   gap: 9px;
+}
+.footer-links a:hover {
+  text-decoration: underline;
+  text-decoration-thickness: 3px;
+  text-underline-offset: 6px;
 }
 @media (max-width: 1050px) {
   .wrap {
