@@ -1,0 +1,86 @@
+name: Build & Sign Windows Release
+
+on:
+  push:
+    tags:
+      - "v*"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    runs-on: windows-latest
+    outputs:
+      artifact-id: ${{ steps.upload.outputs.artifact-id }}
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 24
+          cache: npm
+
+      - name: Install dependencies
+        run: npm ci
+
+      - name: Run unit tests
+        run: npm test
+
+      - name: Build renderer bundle
+        run: npm run build
+
+      - name: Package unsigned Windows installers
+        run: npx electron-builder --win nsis portable --publish never
+        env:
+          CSC_LINK: ""
+          WIN_CSC_LINK: ""
+
+      - name: Upload unsigned Windows artifacts
+        id: upload
+        uses: actions/upload-artifact@v4
+        with:
+          name: cohear-windows-unsigned
+          path: |
+            release/CoHear-*-win-x64-setup.exe
+            release/CoHear-*-win-x64-portable.exe
+          if-no-files-found: error
+
+  sign-and-release:
+    needs: build
+    if: startsWith(github.ref, 'refs/tags/v') && vars.SIGNPATH_PROJECT_SLUG != ''
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - name: Sign binaries via SignPath
+        uses: signpath/github-action-submit-signing-request@v3
+        with:
+          api-token: ${{ secrets.SIGNPATH_API_TOKEN }}
+          organization-id: ${{ vars.SIGNPATH_ORGANIZATION_ID }}
+          project-slug: ${{ vars.SIGNPATH_PROJECT_SLUG }}
+          signing-policy-slug: release-signing
+          github-artifact-id: ${{ needs.build.outputs.artifact-id }}
+          wait-for-completion: true
+          output-artifact-directory: ./signed-release
+
+      - name: Generate SHA-256 checksums
+        working-directory: ./signed-release
+        run: |
+          for f in *.exe; do
+            sha256sum "$f" > "$f.sha256"
+          done
+
+      - name: Publish signed assets to GitHub Release
+        env:
+          GH_TOKEN: ${{ github.token }}
+          TAG: ${{ github.ref_name }}
+        run: |
+          if gh release view "$TAG" --repo "${{ github.repository }}" >/dev/null 2>&1; then
+            gh release upload "$TAG" ./signed-release/* --repo "${{ github.repository }}" --clobber
+          else
+            gh release create "$TAG" ./signed-release/* --repo "${{ github.repository }}" --title "CoHear $TAG" --generate-notes
+          fi

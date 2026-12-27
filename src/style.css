@@ -448,6 +448,26 @@ h1 {
   flex-shrink: 0;
 }
 
+.update-bar {
+  background: var(--card);
+  border: 1px solid var(--line-strong);
+  border-left: 3px solid var(--accent-bright);
+  border-radius: 13px;
+  padding: 10px 14px;
+  box-shadow: var(--shadow-card);
+  font-size: 13.5px;
+}
+
+.update-icon {
+  color: var(--accent);
+  flex-shrink: 0;
+}
+
+.update-btn {
+  padding: 7px 13px;
+  font-size: 13px;
+}
+
 /* Sections */
 .section-head {
   display: flex;

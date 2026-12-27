@@ -1,7 +1,8 @@
-const { app, BrowserWindow, session, ipcMain, Tray, Menu, nativeImage } = require("electron");
+const { app, BrowserWindow, session, ipcMain, Tray, Menu, nativeImage, shell } = require("electron");
 const { DatabaseSync } = require("node:sqlite");
 const path = require("node:path");
 const { pathToFileURL } = require("node:url");
+const { checkForUpdate, isAllowedUrl } = require("./update.cjs");
 const liveTest = process.argv.includes("--live-test");
 const smoke = liveTest || process.argv.includes("--smoke");
 const probe = process.argv.includes("--probe");
@@ -97,6 +98,16 @@ app.whenReady().then(async () => {
       throw Error("Invalid settings");
     require("./validate.cjs")(JSON.parse(data));
     db.prepare("INSERT OR REPLACE INTO settings VALUES(1,?)").run(data);
+  });
+  ipcMain.handle("check-update", async (e) => {
+    if (!trusted(e)) throw Error("Invalid caller");
+    const current = app.getVersion();
+    if (probe || smoke) return { current, available: false };
+    return checkForUpdate(current);
+  });
+  ipcMain.handle("open-update", async (e, target) => {
+    if (!trusted(e) || !isAllowedUrl(target)) throw Error("Invalid update URL");
+    await shell.openExternal(target);
   });
   if (probe) {
     const timeout = setTimeout(() => app.exit(2), 30000);

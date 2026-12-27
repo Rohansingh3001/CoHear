@@ -3,6 +3,7 @@
   "version": "0.1.0",
   "description": "Share Windows audio across multiple headphones and speakers simultaneously.",
   "author": "Rohansingh3001",
+  "license": "MIT",
   "private": true,
   "main": "desktop/main.cjs",
   "scripts": {

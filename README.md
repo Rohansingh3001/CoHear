@@ -1,4 +1,4 @@
-# CoHear
+﻿# CoHear
 
 Windows desktop feasibility build · Windows audio sharing preview
 
@@ -41,3 +41,9 @@ No native audio package or driver was added. The desktop host and preload are Co
 Open [site/index.html](site/index.html) directly or run `npm.cmd run site` for a localhost preview. Keep the entire site directory together, including downloads. The page uses local Archivo Black and DM Sans WOFF2 files from Fontsource 6.0.0 under the OFL and Lucide icons. Licenses are in site/assets.
 
 On Windows x64, `npm.cmd run package:preview` builds the app and generates the unsigned, portable ZIP and SHA-256 file under site/downloads. Packaging uses the installed Electron runtime, Windows tar and a new staging directory under .preview. When changing versions, update the static page's version, download links and size. Run `node_modules\.bin\electron.cmd tools/check-site.cjs` in an Electron-capable shell to check responsive layout and links.
+
+## License, Privacy & Code Signing
+
+- **License**: Released under the [MIT License](LICENSE).
+- **Privacy Policy**: CoHear runs locally on your PC. It never records, saves, or uploads audio, never requests microphone access, and stores only output device names/IDs, volume/delay settings, and saved profiles in a local SQLite database. The only outbound network request is an optional check against GitHub Releases (`api.github.com/repos/Rohansingh3001/CoHear/releases/latest`) to notify users of newer versions.
+- **Code Signing**: Release builds in [.github/workflows/release.yml](.github/workflows/release.yml) are configured for free open-source Windows code signing via the [SignPath Foundation](https://signpath.org/).

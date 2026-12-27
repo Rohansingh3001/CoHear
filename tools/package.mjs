@@ -31,7 +31,7 @@ writeFileSync(
   app + "/package.json",
   JSON.stringify({ name, version, main, productName: "CoHear" }),
 );
-for (const file of ["main.cjs", "preload.cjs", "validate.cjs", "icon.ico", "icon.png"])
+for (const file of ["main.cjs", "preload.cjs", "validate.cjs", "update.cjs", "icon.ico", "icon.png"])
   cpSync("desktop/" + file, app + "/desktop/" + file);
 cpSync("dist", app + "/dist", { recursive: true });
 cpSync("tests/smoke.cjs", app + "/tests/smoke.cjs");

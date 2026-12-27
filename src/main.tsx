@@ -1,5 +1,5 @@
 import { createRoot } from "react-dom/client";
-import { useState, useRef, type CSSProperties } from "react";
+import { useState, useRef, useEffect, type CSSProperties } from "react";
 import {
   Settings,
   Sun,
@@ -22,6 +22,7 @@ import {
   ShieldCheck,
   AlertCircle,
   Activity,
+  Download,
 } from "lucide-react";
 import { probe } from "./probe";
 import { Studio } from "./studio";
@@ -29,12 +30,22 @@ import type { Output } from "./audio";
 import cohearIcon from "./assets/icon.svg";
 import "./style.css";
 
+type UpdateInfo = {
+  current: string;
+  available: boolean;
+  version?: string;
+  url?: string;
+  error?: string;
+};
+
 declare global {
   interface Window {
     desktop: {
       load(): Promise<{ probe: boolean; data?: string }>;
       save(s: string): Promise<void>;
       report(s: string): Promise<void>;
+      checkUpdate?: () => Promise<UpdateInfo>;
+      openUpdate?: (url: string) => Promise<void>;
     };
   }
 }
@@ -199,7 +210,34 @@ function Dashboard() {
   const { devices, dark, recover, profiles } = app.config;
   const [panel, show] = useState("");
   const [name, setName] = useState("");
+  const [update, setUpdate] = useState<UpdateInfo | null>(null);
+  const [checkingUpdate, setCheckingUpdate] = useState(false);
+  const [updateDismissed, setUpdateDismissed] = useState(false);
   const file = useRef<HTMLInputElement>(null);
+
+  async function runUpdateCheck(manual = false) {
+    if (!window.desktop.checkUpdate || checkingUpdate) return;
+    setCheckingUpdate(true);
+    try {
+      const info = await window.desktop.checkUpdate();
+      setUpdate(info);
+      if (manual && info.available) setUpdateDismissed(false);
+    } catch {
+      if (manual) {
+        setUpdate((prev) => ({
+          current: prev?.current ?? "0.1.0",
+          available: false,
+          error: "Could not check for updates.",
+        }));
+      }
+    } finally {
+      setCheckingUpdate(false);
+    }
+  }
+
+  useEffect(() => {
+    void runUpdateCheck(false);
+  }, []);
   const selected = devices.filter((d) => !app.system || d.id !== app.primary);
   const remaining = app.available
     .filter((a) => !app.system || a.id !== app.primary)
@@ -415,6 +453,28 @@ function Dashboard() {
           </small>
         </section>
 
+        {update?.available && update.url && !updateDismissed && (
+          <div className="update-bar row mt-5">
+            <Download size={17} className="update-icon" />
+            <span className="grow">
+              <b>CoHear v{update.version}</b> is available on GitHub Releases.
+            </span>
+            <button
+              className="soft update-btn"
+              onClick={() => void window.desktop.openUpdate?.(update.url!)}
+            >
+              <Download /> Download update
+            </button>
+            <button
+              className="icon-btn"
+              title="Dismiss update"
+              onClick={() => setUpdateDismissed(true)}
+            >
+              <X />
+            </button>
+          </div>
+        )}
+
         {(app.notice || app.savingError) && (
           <div role="alert" className="notice-bar row mt-5">
             <AlertCircle size={17} className="notice-icon" />
@@ -564,8 +624,44 @@ function Dashboard() {
                 )}
               </div>
 
+              <div className="diagnostics-block">
+                <div className="row">
+                  <div className="grow min-w-0">
+                    <b>Updates</b>
+                    <small className="block mt-0.5">
+                      {checkingUpdate
+                        ? "Checking GitHub Releases…"
+                        : update?.available
+                          ? `CoHear v${update.version} is ready to download (current: v${update.current}).`
+                          : update?.error
+                            ? update.error
+                            : `You are on CoHear v${update?.current ?? "0.1.0"}.`}
+                    </small>
+                  </div>
+                  {update?.available && update.url ? (
+                    <button
+                      className="soft"
+                      onClick={() =>
+                        void window.desktop.openUpdate?.(update.url!)
+                      }
+                    >
+                      <Download /> Download update
+                    </button>
+                  ) : (
+                    <button
+                      className="retry-btn"
+                      disabled={checkingUpdate}
+                      onClick={() => void runUpdateCheck(true)}
+                    >
+                      <RefreshCw className={checkingUpdate ? "spin" : ""} /> Check
+                      for updates
+                    </button>
+                  )}
+                </div>
+              </div>
+
               <small className="modal-footnote">
-                CoHear · Windows audio preview
+                CoHear v{update?.current ?? "0.1.0"} · Windows audio preview
               </small>
             </div>
           ) : (
