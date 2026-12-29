@@ -23,13 +23,14 @@ app
     await win.loadFile(path.resolve("site/index.html"));
     await js("document.fonts.ready.then(()=>true)");
     const links = await js(
-      "Array.from(document.querySelectorAll('a[download]'),a=>a.getAttribute('href'))",
+      "Array.from(document.querySelectorAll('a[href*=\"apps.microsoft.com/detail/9N7L696L7Q39\"]'),a=>a.getAttribute('href'))",
     );
-    assert.equal(links.length, 4);
-    for (const url of links)
-      if (/^https:\/\/github\.com\/Rohansingh3001\/CoHear\/releases\/download\//.test(url))
-        assert.ok(url.endsWith("CoHear-0.1.0-win-x64-setup.exe") || url.endsWith("CoHear-0.1.0-win-x64-setup.exe.sha256"));
-      else assert.ok(fs.statSync(path.join("site", url)).size > 10);
+    assert.equal(links.length, 3);
+    assert.ok(
+      await js(
+        "!!document.querySelector('a[href^=\"https://github.com/Rohansingh3001/CoHear/releases\"]')",
+      ),
+    );
     for (const width of [1440, 1024, 851, 768, 741, 540, 390, 320]) {
       win.setContentSize(width, 980);
       await new Promise((r) => setTimeout(r, 500));

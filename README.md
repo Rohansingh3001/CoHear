@@ -42,8 +42,8 @@ Open [site/index.html](site/index.html) directly or run `npm.cmd run site` for a
 
 On Windows x64, `npm.cmd run package:preview` builds the app and generates the unsigned, portable ZIP and SHA-256 file under site/downloads. Packaging uses the installed Electron runtime, Windows tar and a new staging directory under .preview. When changing versions, update the static page's version, download links and size. Run `node_modules\.bin\electron.cmd tools/check-site.cjs` in an Electron-capable shell to check responsive layout and links.
 
-## License, Privacy & Code Signing
+## License, Privacy & Distribution
 
 - **License**: Released under the [MIT License](LICENSE).
-- **Privacy Policy**: CoHear runs locally on your PC. It never records, saves, or uploads audio, never requests microphone access, and stores only output device names/IDs, volume/delay settings, and saved profiles in a local SQLite database. The only outbound network request is an optional check against GitHub Releases (`api.github.com/repos/Rohansingh3001/CoHear/releases/latest`) to notify users of newer versions.
-- **Code Signing**: Release builds in [.github/workflows/release.yml](.github/workflows/release.yml) are configured for free open-source Windows code signing via the [SignPath Foundation](https://signpath.org/).
+- **Privacy Policy**: CoHear runs locally on your PC. It never records, saves, or uploads audio, never requests microphone access, and stores only output device names/IDs, volume/delay settings, and saved profiles in a local SQLite database. Microsoft Store builds manage updates through the Store; standalone builds optionally query GitHub Releases (`api.github.com/repos/Rohansingh3001/CoHear/releases/latest`) to check for newer versions.
+- **Distribution**: Available as a Microsoft-signed package on the [Microsoft Store](https://apps.microsoft.com/detail/9N7L696L7Q39) (see [MSIX.md](MSIX.md) for Store packaging). Standalone Windows artifacts are built via [.github/workflows/release.yml](.github/workflows/release.yml).
