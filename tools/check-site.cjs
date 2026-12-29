@@ -28,7 +28,7 @@ app
     assert.equal(links.length, 3);
     assert.ok(
       await js(
-        "!!document.querySelector('a[href^=\"https://github.com/Rohansingh3001/CoHear/releases\"]')",
+        "!document.querySelector('a[href^=\"https://github.com/Rohansingh3001/CoHear/releases\"]')",
       ),
     );
     for (const width of [1440, 1024, 851, 768, 741, 540, 390, 320]) {
