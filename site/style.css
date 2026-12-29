@@ -31,6 +31,36 @@ body {
     Arial,
     sans-serif;
 }
+.ny-ribbon {
+  background: var(--ink);
+  color: var(--paper);
+  border-bottom: var(--line);
+  font-size: 13.5px;
+  letter-spacing: -0.01em;
+}
+.ny-ribbon-inner {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  padding: 9px 0;
+  text-align: center;
+}
+.ny-ribbon b {
+  color: var(--yellow);
+  font-weight: 800;
+}
+.ny-star {
+  width: 15px;
+  height: 15px;
+  color: var(--yellow);
+  flex: none;
+}
+.kicker .ny-star {
+  width: 20px;
+  height: 20px;
+  color: var(--ink);
+}
 a {
   color: inherit;
   text-decoration: none;
@@ -381,6 +411,93 @@ details p {
   color: var(--paper);
   padding-block: 66px;
 }
+.gift-section {
+  padding-bottom: clamp(56px, 6vw, 96px);
+}
+.gift-card {
+  display: grid;
+  grid-template-columns: 1.15fr 0.85fr;
+  gap: clamp(28px, 4vw, 56px);
+  align-items: center;
+  background:
+    radial-gradient(
+      420px 260px at 92% 12%,
+      rgba(255, 218, 36, 0.24),
+      transparent 72%
+    ),
+    radial-gradient(
+      360px 240px at 8% 92%,
+      rgba(187, 165, 255, 0.24),
+      transparent 74%
+    ),
+    #ffffff;
+  border: var(--line);
+  border-radius: 20px;
+  box-shadow: 7px 7px var(--ink);
+  padding: clamp(26px, 3.6vw, 48px);
+}
+.gift-copy,
+.gift-list {
+  min-width: 0;
+}
+.gift-copy h2 {
+  font-size: clamp(30px, 3.4vw, 48px);
+}
+.gift-copy p {
+  margin-top: 16px;
+  color: #40403b;
+  max-width: 44ch;
+  line-height: 1.55;
+}
+.gift-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: 16px;
+}
+.gift-list li {
+  display: flex;
+  align-items: flex-start;
+  gap: 14px;
+  padding: 14px 16px;
+  background: var(--paper);
+  border: 2px solid var(--ink);
+  border-radius: 13px;
+}
+.gift-check {
+  display: grid;
+  place-items: center;
+  width: 32px;
+  height: 32px;
+  border-radius: 9px;
+  background: var(--yellow);
+  border: 2px solid var(--ink);
+  flex: none;
+  margin-top: 2px;
+}
+.gift-list li:nth-child(2) .gift-check {
+  background: var(--purple);
+}
+.gift-list li:nth-child(3) .gift-check {
+  background: #9ce6bc;
+}
+.gift-check svg {
+  width: 17px;
+  height: 17px;
+}
+.gift-list strong {
+  display: block;
+  font-size: 16px;
+  font-weight: 800;
+  letter-spacing: -0.02em;
+}
+.gift-list span:not(.gift-check) {
+  display: block;
+  font-size: 14px;
+  color: #4a4a44;
+  margin-top: 2px;
+}
 .last p {
   margin-top: 15px;
 }
@@ -490,6 +607,9 @@ footer {
   }
   .faq {
     display: block;
+  }
+  .gift-card {
+    grid-template-columns: 1fr;
   }
   .faq h2 {
     margin-bottom: 36px;
@@ -601,6 +721,13 @@ footer {
 @media (max-width: 380px) {
   .small svg {
     display: none;
+  }
+  .ny-ribbon {
+    font-size: 12.5px;
+  }
+  .ny-ribbon-inner {
+    padding: 8px 0;
+    gap: 7px;
   }
   .primary {
     font-size: 16px;
