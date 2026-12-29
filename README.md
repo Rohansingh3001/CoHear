@@ -1,4 +1,4 @@
-﻿# CoHear
+# CoHear
 
 Windows desktop feasibility build · Windows audio sharing preview
 

@@ -102,11 +102,12 @@ app.whenReady().then(async () => {
   ipcMain.handle("check-update", async (e) => {
     if (!trusted(e)) throw Error("Invalid caller");
     const current = app.getVersion();
+    if (process.windowsStore) return { current, available: false, store: true };
     if (probe || smoke) return { current, available: false };
     return checkForUpdate(current);
   });
   ipcMain.handle("open-update", async (e, target) => {
-    if (!trusted(e) || !isAllowedUrl(target)) throw Error("Invalid update URL");
+    if (process.windowsStore || !trusted(e) || !isAllowedUrl(target)) throw Error("Invalid update URL");
     await shell.openExternal(target);
   });
   if (probe) {

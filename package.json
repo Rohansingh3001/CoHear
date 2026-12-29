@@ -14,6 +14,7 @@
     "smoke": "npm run build && node desktop/launch.cjs --smoke",
     "package:preview": "npm run build && node tools/package.mjs",
     "dist:win": "npm run build && electron-builder --win",
+    "dist:msix": "npm run build && electron-builder --win dir --x64 --publish never --config.directories.output=.preview/msix --config.win.signExecutable=false --config.electronDist=node_modules/electron/dist && powershell.exe -NoProfile -ExecutionPolicy RemoteSigned -File tools/package-msix.ps1",
     "site": "vite site --host 127.0.0.1"
   },
   "build": {

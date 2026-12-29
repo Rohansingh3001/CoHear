@@ -31,6 +31,7 @@ import cohearIcon from "./assets/icon.svg";
 import "./style.css";
 
 type UpdateInfo = {
+  store?: boolean;
   current: string;
   available: boolean;
   version?: string;
@@ -629,7 +630,9 @@ function Dashboard() {
                   <div className="grow min-w-0">
                     <b>Updates</b>
                     <small className="block mt-0.5">
-                      {checkingUpdate
+                      {update?.store
+                        ? "Updates are managed by Microsoft Store."
+                        : checkingUpdate
                         ? "Checking GitHub Releases…"
                         : update?.available
                           ? `CoHear v${update.version} is ready to download (current: v${update.current}).`
@@ -638,7 +641,7 @@ function Dashboard() {
                             : `You are on CoHear v${update?.current ?? "0.1.0"}.`}
                     </small>
                   </div>
-                  {update?.available && update.url ? (
+                  {update?.store ? null : update?.available && update.url ? (
                     <button
                       className="soft"
                       onClick={() =>
